@@ -1,0 +1,9 @@
+SmartVision ANPR source code is made available under the GNU Affero General Public
+License, version 3. See the full license text at:
+
+https://www.gnu.org/licenses/agpl-3.0.html
+
+Copyright (C) 2026 SmartVision ANPR contributors.
+
+This project includes third-party dependencies and may use model weights and
+datasets with separate terms. See README.md and docs/MODELS.md.

@@ -1,0 +1,1 @@
+Place locally obtained, properly licensed model files here. Expected defaults are `yolo11n.pt` (downloaded by Ultralytics if missing) and `plate_detector.pt` (must be supplied by you). Weight files are ignored by Git.
