@@ -12,7 +12,7 @@ class PlateDetector:
             self.error = f"Dedicated plate model missing: {self.model_path}"
             return False
         try:
-            cache=Path(__file__).resolve().parents[3]/"models"/".ultralytics"
+            cache=Path(os.getenv("SMARTVISION_CACHE_DIR", "/tmp/smartvision-cache" if os.getenv("VERCEL") else str(Path(__file__).resolve().parents[3]/"models"/".ultralytics")))
             cache.mkdir(parents=True,exist_ok=True)
             os.environ.setdefault("YOLO_CONFIG_DIR",str(cache))
             from ultralytics import YOLO

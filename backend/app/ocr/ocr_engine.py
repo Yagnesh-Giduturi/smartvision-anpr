@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 from app.config import ROOT
 
 class OCREngine:
@@ -9,7 +10,7 @@ class OCREngine:
         if self.engine: return True
         try:
             from paddleocr import PaddleOCR
-            cache=ROOT/"models"/".paddleocr"; cache.mkdir(parents=True,exist_ok=True)
+            cache=Path(os.getenv("SMARTVISION_CACHE_DIR", "/tmp/smartvision-cache" if os.getenv("VERCEL") else str(ROOT/"models"/".paddleocr"))); cache.mkdir(parents=True,exist_ok=True)
             self.engine=PaddleOCR(use_angle_cls=True,lang="en",show_log=False,det_model_dir=str(cache/"det"),rec_model_dir=str(cache/"rec"),cls_model_dir=str(cache/"cls")); self.kind="paddle"; return True
         except Exception as exc:
             self.error=f"PaddleOCR unavailable: {exc}"
@@ -19,7 +20,7 @@ class OCREngine:
         if not self.use_easyocr_fallback: return False
         try:
             import easyocr
-            cache=ROOT/"models"/".easyocr"; cache.mkdir(parents=True,exist_ok=True)
+            cache=Path(os.getenv("SMARTVISION_CACHE_DIR", "/tmp/smartvision-cache" if os.getenv("VERCEL") else str(ROOT/"models"/".easyocr"))); cache.mkdir(parents=True,exist_ok=True)
             self.engine=easyocr.Reader(["en"],gpu=False,model_storage_directory=str(cache),user_network_directory=str(cache/"user_network")); self.kind="easyocr"; return True
         except Exception as exc:
             self.error=f"{self.error or 'PaddleOCR unavailable'}; EasyOCR unavailable: {exc}"

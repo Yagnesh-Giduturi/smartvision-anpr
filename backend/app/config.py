@@ -1,4 +1,5 @@
 from functools import lru_cache
+import os
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -7,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
     app_env: str = "development"
-    database_path: str = str(ROOT / "data" / "smartvision.sqlite3")
+    database_path: str = "/tmp/smartvision.sqlite3" if os.getenv("VERCEL") else str(ROOT / "data" / "smartvision.sqlite3")
     vehicle_model_path: str = str(ROOT / "models" / "yolo11n.pt")
     plate_model_path: str = str(ROOT / "models" / "plate_detector.pt")
     vehicle_confidence: float = 0.35

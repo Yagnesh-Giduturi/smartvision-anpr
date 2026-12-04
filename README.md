@@ -72,7 +72,7 @@ Model quality tests require annotated sample images and weights; no synthetic de
 
 ## Privacy
 
-The browser sends still JPEG frames only to the local backend during the active session. Frames are discarded after inference. History stores plate text and confidence metadata in SQLite. Do not expose the server to a network without assessing privacy, security, legal, and license requirements.
+The browser sends still JPEG frames only to the configured backend during an active session. Frames are discarded after inference. History stores plate text and confidence metadata in SQLite. In a Vercel deployment, camera frames leave the device and are sent to Vercel for processing; Vercel's temporary SQLite storage does not provide durable history. Review privacy and applicable requirements before using it with real traffic.
 
 ## Optional Streamlit interface
 
@@ -84,3 +84,9 @@ python -m streamlit run streamlit_app.py
 ```
 
 Streamlit camera input processes one captured still image per capture; use the React dashboard for continuous live video. The Streamlit interface reuses the same detection, OCR, tracking, and SQLite history services.
+
+## Vercel deployment
+
+The root `vercel.json` configures the Vite dashboard and FastAPI backend as separate Vercel Services. Select the **Services** framework preset for the Vercel project. The browser API base uses `/backend`, so HTTP and WebSocket requests stay on the same deployment origin. The Vercel Python entry point is `backend/main.py`.
+
+Vercel's writable `/tmp` storage is temporary. SQLite session history and downloaded model/OCR caches on Vercel are not durable across deployments or function instances. The repository does not contain the dedicated plate detector weights, and CPU serverless execution is not a substitute for a provisioned inference host. For a reliable live ANPR deployment, provide licensed model weights and use a persistent database plus an inference service with enough memory/compute; use Vercel for the dashboard and routing.
