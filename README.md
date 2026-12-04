@@ -1,6 +1,6 @@
 # SmartVision ANPR
 
-Local-first real-time vehicle detection and Indian number-plate recognition. The backend uses an Ultralytics YOLO model for vehicle classes and a **separate required plate detector**, PaddleOCR for text, ByteTrack tracking, temporal voting, SQLite history, FastAPI REST/WebSocket APIs, and a React dashboard. Frames are processed in memory; images are not persisted by default.
+Local-first real-time vehicle detection and Indian number-plate recognition. The backend uses an Ultralytics YOLO model for vehicle classes and a **separate required plate detector**, PaddleOCR for text, greedy IoU vehicle tracking, temporal voting, SQLite history, FastAPI REST/WebSocket APIs, and a React dashboard. Frames are processed in memory; images are not persisted by default.
 
 ## Reality and model requirements
 
@@ -41,7 +41,7 @@ Install the PyTorch build matching your installed CUDA runtime using the [offici
 ## Features
 
 - Browser camera chooser, start/stop, adjustable capture size/FPS.
-- YOLO vehicle detections (car, motorcycle, bus, truck; optional van/auto classes from custom class names), ByteTrack IDs.
+- YOLO vehicle detections (car, motorcycle, bus, truck; optional van/auto classes from custom class names), greedy IoU tracking IDs.
 - Independent plate detector, vehicle-to-plate geometric association, OCR scheduling and temporal aggregation.
 - PaddleOCR primary OCR, optional EasyOCR fallback, Indian-format validation without blind character substitutions.
 - WebSocket updates, SQLite per-track session history, statistics, details and CSV export.
