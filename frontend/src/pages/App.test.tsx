@@ -24,6 +24,7 @@ describe('SmartVision dashboard',()=>{
     expect(screen.getByText('Processing FPS')).toBeInTheDocument();
     expect(screen.getByRole('button',{name:'Apply thresholds'})).toBeInTheDocument();
     expect(screen.getByText(/No vehicles recorded yet/)).toBeInTheDocument();
-    expect(screen.getByRole('button',{name:'Start camera'})).toBeDisabled();
+    expect(screen.getByRole('button',{name:'Start camera'})).toBeEnabled();
+    expect(screen.getByText(/press Start camera to request browser access/)).toBeInTheDocument();
   });
 });
